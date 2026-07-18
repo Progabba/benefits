@@ -2,7 +2,8 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
 <title>Альберт Габдуллин | Проектирование систем электроснабжения</title>
 <style>
   :root {
@@ -14,20 +15,19 @@
     --text: #f1f5f9;
     --muted: #94a3b8;
   }
-  * { box-sizing: border-box; }
-  html, body { height: 100%; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { height: 100%; }
   body {
     margin: 0;
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 32px 16px;
+    min-height: 100%;
+    display: block;
+    padding: 40px 16px;
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
     color: var(--text);
     overflow-x: hidden;
     background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3), var(--bg1));
     background-size: 300% 300%;
+    background-attachment: scroll;
     animation: gradientShift 16s ease infinite;
   }
   @keyframes gradientShift {
@@ -38,15 +38,17 @@
 
   /* floating soft glows in background, pure CSS, cheap */
   .glow {
-    position: fixed;
+    position: absolute;
     border-radius: 50%;
-    filter: blur(60px);
-    opacity: 0.35;
+    filter: blur(50px);
+    opacity: 0.3;
     pointer-events: none;
     z-index: 0;
+    will-change: transform;
+    transform: translateZ(0);
   }
-  .glow.a { width: 280px; height: 280px; background: var(--accent); top: -60px; left: -60px; animation: float1 14s ease-in-out infinite; }
-  .glow.b { width: 320px; height: 320px; background: var(--accent2); bottom: -80px; right: -80px; animation: float2 18s ease-in-out infinite; }
+  .glow.a { width: 240px; height: 240px; background: var(--accent); top: 0; left: -60px; animation: float1 14s ease-in-out infinite; }
+  .glow.b { width: 260px; height: 260px; background: var(--accent2); bottom: 0; right: -60px; animation: float2 18s ease-in-out infinite; }
   @keyframes float1 {
     0%, 100% { transform: translate(0,0); }
     50% { transform: translate(40px, 30px); }
@@ -61,6 +63,7 @@
     z-index: 1;
     width: 100%;
     max-width: 480px;
+    margin: 0 auto;
     text-align: center;
   }
 
@@ -69,6 +72,8 @@
     width: 108px;
     height: 108px;
     margin: 0 auto 18px;
+    isolation: isolate;
+    transform: translateZ(0);
   }
   .avatar-ring {
     position: absolute;
@@ -76,6 +81,10 @@
     border-radius: 50%;
     background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent));
     animation: spin 6s linear infinite;
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
   .avatar {
@@ -91,12 +100,17 @@
     font-weight: 700;
     color: #0b1120;
     border: 3px solid var(--bg1);
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+    -webkit-mask-image: -webkit-radial-gradient(circle, #fff 100%, #000 100%);
   }
   .avatar img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
   }
 
   .name-block {
@@ -135,8 +149,10 @@
     text-decoration: none;
     color: var(--text);
     background: rgba(255,255,255,0.05);
+    -webkit-backdrop-filter: blur(6px);
     backdrop-filter: blur(6px);
     border: 1px solid rgba(255,255,255,0.10);
+    -webkit-transform: translateZ(0);
     border-radius: 16px;
     padding: 16px 18px;
     font-size: 15px;
@@ -211,6 +227,12 @@
 
   @media (prefers-reduced-motion: reduce) {
     * { animation: none !important; transition: none !important; }
+  }
+
+  @media (max-width: 480px) {
+    .glow { filter: blur(34px); opacity: 0.22; }
+    .glow.a { width: 180px; height: 180px; }
+    .glow.b { width: 200px; height: 200px; }
   }
 </style>
 </head>
