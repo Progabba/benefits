@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<title>Альберт Габдуллин | Проектирование систем электроснабжения</title>
+<style>
+  :root {
+    --bg1: #0b1120;
+    --bg2: #111c33;
+    --bg3: #0f2a3f;
+    --accent: #38bdf8;
+    --accent2: #a855f7;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100%;
+    display: block;
+    padding: 40px 16px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    overflow-x: hidden;
+    background: linear-gradient(120deg, var(--bg1), var(--bg2), var(--bg3), var(--bg1));
+    background-size: 300% 300%;
+    background-attachment: scroll;
+    animation: gradientShift 16s ease infinite;
+  }
+  @keyframes gradientShift {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* floating soft glows in background, pure CSS, cheap */
+  .glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 0;
+    will-change: transform;
+    transform: translateZ(0);
+  }
+  .glow.a { width: 240px; height: 240px; background: var(--accent); top: 0; left: -60px; animation: float1 14s ease-in-out infinite; }
+  .glow.b { width: 260px; height: 260px; background: var(--accent2); bottom: 0; right: -60px; animation: float2 18s ease-in-out infinite; }
+  @keyframes float1 {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(40px, 30px); }
+  }
+  @keyframes float2 {
+    0%, 100% { transform: translate(0,0); }
+    50% { transform: translate(-30px, -40px); }
+  }
+
+  .card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .avatar-wrap {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    margin: 0 auto 18px;
+    isolation: isolate;
+    transform: translateZ(0);
+  }
+  .avatar-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent));
+    animation: spin 6s linear infinite;
+    transform: translateZ(0);
+    will-change: transform;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .avatar {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 34px;
+    font-weight: 700;
+    color: #0b1120;
+    border: 3px solid var(--bg1);
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+    -webkit-mask-image: -webkit-radial-gradient(circle, #fff 100%, #000 100%);
+  }
+  .avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    -webkit-transform: translate3d(0,0,0);
+    transform: translate3d(0,0,0);
+  }
+
+  .name-block {
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.05s;
+  }
+  h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+    letter-spacing: -0.01em;
+  }
+  p.role {
+    margin: 0 0 4px;
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 600;
+  }
+  p.subtitle {
+    margin: 0 0 30px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  a.btn, button.btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    text-align: left;
+    text-decoration: none;
+    color: var(--text);
+    background: rgba(255,255,255,0.05);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.10);
+    -webkit-transform: translateZ(0);
+    border-radius: 16px;
+    padding: 16px 18px;
+    font-size: 15px;
+    font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
+    overflow: hidden;
+    animation: fadeUp 0.55s ease both;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+  .links > :nth-child(1) { animation-delay: 0.12s; }
+  .links > :nth-child(2) { animation-delay: 0.20s; }
+  .links > :nth-child(3) { animation-delay: 0.28s; }
+  .links > :nth-child(4) { animation-delay: 0.36s; }
+  .links > :nth-child(5) { animation-delay: 0.44s; }
+  .links > :nth-child(6) { animation-delay: 0.52s; }
+  .links > :nth-child(7) { animation-delay: 0.60s; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  a.btn::before, button.btn::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.14), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+  }
+  a.btn:hover::before, button.btn:hover::before { left: 130%; }
+  a.btn:hover, button.btn:hover {
+    transform: translateY(-3px);
+    background: rgba(56, 189, 248, 0.10);
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.18);
+  }
+  a.btn:active, button.btn:active { transform: translateY(-1px) scale(0.99); }
+
+  .icon {
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+    background: rgba(255,255,255,0.08);
+  }
+  .label-wrap { flex: 1; min-width: 0; }
+  .btn .badge {
+    display: block;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 3px;
+  }
+  .btn .title { display: block; line-height: 1.3; }
+  .chevron {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    color: var(--muted);
+    transition: transform 0.25s ease, color 0.2s ease;
+  }
+  .group.open > .btn .chevron {
+    transform: rotate(180deg);
+    color: var(--accent);
+  }
+  .group.open > .btn {
+    border-color: rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.08);
+  }
+
+  .group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: fadeUp 0.55s ease both;
+  }
+  .submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    padding-left: 8px;
+    transition: max-height 0.35s ease, opacity 0.25s ease;
+  }
+  .group.open .submenu {
+    max-height: 280px;
+    opacity: 1;
+  }
+  .submenu .btn {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    padding: 14px 16px;
+    font-size: 14px;
+  }
+  .submenu .icon {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  footer {
+    margin-top: 32px;
+    font-size: 13px;
+    color: var(--muted);
+    animation: fadeUp 0.6s ease both;
+    animation-delay: 0.65s;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+    .submenu { transition: none; }
+  }
+
+  @media (max-width: 480px) {
+    .glow { filter: blur(34px); opacity: 0.22; }
+    .glow.a { width: 180px; height: 180px; }
+    .glow.b { width: 200px; height: 200px; }
+  }
+</style>
+</head>
+<body>
+  <div class="glow a"></div>
+  <div class="glow b"></div>
+
+  <div class="card">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar">
+        <img src="avatar.png" alt="Альберт Габдуллин" loading="eager">
+      </div>
+    </div>
+
+    <div class="name-block">
+      <h1>Альберт Габдуллин</h1>
+      <p class="role">Директор проектного бюро ООО «Альфа»</p>
+      <p class="subtitle">Проектирование систем электроснабжения</p>
+    </div>
+
+    <div class="links">
+      <div class="group" id="automation-group">
+        <button class="btn" type="button" id="automation-toggle" aria-expanded="false" aria-controls="automation-submenu">
+          <span class="icon">⚙️</span>
+          <span class="label-wrap">
+            <span class="badge">Программы</span>
+            <span class="title">Программы по автоматизации</span>
+          </span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+        <div class="submenu" id="automation-submenu" hidden>
+          <a class="btn" href="https://payform.ru/puc7tNd/" target="_blank" rel="noopener">
+            <span class="icon">⚡</span>
+            <span class="label-wrap">
+              <span class="badge">390 ₽</span>
+              <span class="title">Генератор однолинейной схемы</span>
+            </span>
+          </a>
+          <a class="btn" href="https://payform.ru/kfcdzJN/" target="_blank" rel="noopener">
+            <span class="icon">🔥</span>
+            <span class="label-wrap">
+              <span class="badge">3900 ₽</span>
+              <span class="title">Проектировщик АПС СОУЭ</span>
+            </span>
+          </a>
+        </div>
+      </div>
+
+      <a class="btn" href="https://bothelp.cc/mini?domain=autelec&id=15" target="_blank" rel="noopener">
+        <span class="icon">🎓</span>
+        <span class="label-wrap">
+          <span class="badge">Бесплатно</span>
+          <span class="title">Бесплатный вебинар «Проектирование систем электроснабжения»</span>
+        </span>
+      </a>
+
+      <a class="btn" href="https://alfa-engineer.ru/category/proektirovanie/course/proektirovanie-sistem-elektrosnabzhenija/" target="_blank" rel="noopener">
+        <span class="icon">📘</span>
+        <span class="label-wrap">
+          <span class="badge">Курс</span>
+          <span class="title">Проектирование систем электроснабжения</span>
+        </span>
+      </a>
+
+      <a class="btn" href="https://progabba.github.io/electrik-bot/" target="_blank" rel="noopener">
+        <span class="icon">🔧</span>
+        <span class="label-wrap">
+          <span class="badge">Справочник</span>
+          <span class="title">Справочник электрика</span>
+        </span>
+      </a>
+
+      <a class="btn" href="https://progabba.github.io/minikurs/" target="_blank" rel="noopener">
+        <span class="icon">🎮</span>
+        <span class="label-wrap">
+          <span class="badge">Бесплатно · Игра</span>
+          <span class="title">Мини-курс по электрике в виде игры</span>
+        </span>
+      </a>
+
+      <a class="btn" href="https://progabba.github.io/alfaengineer/" target="_blank" rel="noopener">
+        <span class="icon">💬</span>
+        <span class="label-wrap">
+          <span class="badge">Консультация</span>
+          <span class="title">Консультация по курсу «Проектирование систем электроснабжения»</span>
+        </span>
+      </a>
+
+      <a class="btn" href="https://progabba.github.io/alfaproga/" target="_blank" rel="noopener">
+        <span class="icon">🛠️</span>
+        <span class="label-wrap">
+          <span class="badge">Консультация</span>
+          <span class="title">Заявка на разработку индивидуальной программы</span>
+        </span>
+      </a>
+    </div>
+
+    <footer>&copy; 2026 Альберт Габдуллин</footer>
+  </div>
+
+  <script>
+    (function () {
+      var group = document.getElementById('automation-group');
+      var toggle = document.getElementById('automation-toggle');
+      var submenu = document.getElementById('automation-submenu');
+      if (!group || !toggle || !submenu) return;
+
+      toggle.addEventListener('click', function () {
+        var open = group.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) {
+          submenu.hidden = false;
+        } else {
+          window.setTimeout(function () {
+            if (!group.classList.contains('open')) submenu.hidden = true;
+          }, 350);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
