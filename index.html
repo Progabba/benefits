@@ -35,7 +35,6 @@
     50%  { background-position: 100% 50%; }
     100% { background-position: 0% 50%; }
   }
-
   /* floating soft glows in background, pure CSS, cheap */
   .glow {
     position: absolute;
@@ -57,7 +56,6 @@
     0%, 100% { transform: translate(0,0); }
     50% { transform: translate(-30px, -40px); }
   }
-
   .card {
     position: relative;
     z-index: 1;
@@ -66,7 +64,6 @@
     margin: 0 auto;
     text-align: center;
   }
-
   .avatar-wrap {
     position: relative;
     width: 108px;
@@ -112,7 +109,6 @@
     -webkit-transform: translate3d(0,0,0);
     transform: translate3d(0,0,0);
   }
-
   .name-block {
     opacity: 0;
     animation: fadeUp 0.6s ease forwards;
@@ -134,17 +130,17 @@
     color: var(--muted);
     font-size: 14px;
   }
-
   .links {
     display: flex;
     flex-direction: column;
     gap: 14px;
   }
-  a.btn {
+  a.btn, button.btn {
     position: relative;
     display: flex;
     align-items: center;
     gap: 14px;
+    width: 100%;
     text-align: left;
     text-decoration: none;
     color: var(--text);
@@ -157,23 +153,25 @@
     padding: 16px 18px;
     font-size: 15px;
     font-weight: 500;
+    font-family: inherit;
+    cursor: pointer;
     overflow: hidden;
     opacity: 0;
     transform: translateY(14px);
     animation: fadeUp 0.55s ease forwards;
     transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
   }
-  a.btn:nth-child(1) { animation-delay: 0.12s; }
-  a.btn:nth-child(2) { animation-delay: 0.20s; }
-  a.btn:nth-child(3) { animation-delay: 0.28s; }
-  a.btn:nth-child(4) { animation-delay: 0.36s; }
-  a.btn:nth-child(5) { animation-delay: 0.44s; }
-
+  .links > :nth-child(1) { animation-delay: 0.12s; }
+  .links > :nth-child(2) { animation-delay: 0.20s; }
+  .links > :nth-child(3) { animation-delay: 0.28s; }
+  .links > :nth-child(4) { animation-delay: 0.36s; }
+  .links > :nth-child(5) { animation-delay: 0.44s; }
+  .links > :nth-child(6) { animation-delay: 0.52s; }
+  .links > :nth-child(7) { animation-delay: 0.60s; }
   @keyframes fadeUp {
     to { opacity: 1; transform: translateY(0); }
   }
-
-  a.btn::before {
+  a.btn::before, button.btn::before {
     content: "";
     position: absolute;
     top: 0;
@@ -184,15 +182,14 @@
     transform: skewX(-20deg);
     transition: left 0.6s ease;
   }
-  a.btn:hover::before { left: 130%; }
-  a.btn:hover {
+  a.btn:hover::before, button.btn:hover::before { left: 130%; }
+  a.btn:hover, button.btn:hover {
     transform: translateY(-3px);
     background: rgba(56, 189, 248, 0.10);
     border-color: var(--accent);
     box-shadow: 0 8px 24px rgba(56, 189, 248, 0.18);
   }
-  a.btn:active { transform: translateY(-1px) scale(0.99); }
-
+  a.btn:active, button.btn:active { transform: translateY(-1px) scale(0.99); }
   .icon {
     flex: 0 0 auto;
     width: 38px;
@@ -201,110 +198,3 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 19px;
-    background: rgba(255,255,255,0.08);
-  }
-  .label-wrap { flex: 1; min-width: 0; }
-  .btn .badge {
-    display: block;
-    font-size: 11px;
-    color: var(--accent);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    margin-bottom: 3px;
-  }
-  .btn .title { display: block; line-height: 1.3; }
-
-  footer {
-    margin-top: 32px;
-    font-size: 13px;
-    color: var(--muted);
-    opacity: 0;
-    animation: fadeUp 0.6s ease forwards;
-    animation-delay: 0.55s;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { animation: none !important; transition: none !important; }
-  }
-
-  @media (max-width: 480px) {
-    .glow { filter: blur(34px); opacity: 0.22; }
-    .glow.a { width: 180px; height: 180px; }
-    .glow.b { width: 200px; height: 200px; }
-  }
-</style>
-</head>
-<body>
-  <div class="glow a"></div>
-  <div class="glow b"></div>
-
-  <div class="card">
-    <div class="avatar-wrap">
-      <div class="avatar-ring"></div>
-      <div class="avatar">
-        <img src="https://i.ibb.co/Pzw0Jqhn/731614636-18601401085060703-5146073371261804117-n.jpg" alt="Альберт Габдуллин" loading="eager">
-      </div>
-    </div>
-
-    <div class="name-block">
-      <h1>Альберт Габдуллин</h1>
-      <p class="role">Директор проектного бюро ООО «Альфа»</p>
-      <p class="subtitle">Проектирование систем электроснабжения</p>
-    </div>
-
-    <div class="links">
-      <a class="btn" href="https://bothelp.cc/mini?domain=autelec&id=15" target="_blank" rel="noopener">
-        <span class="icon">🎓</span>
-        <span class="label-wrap">
-          <span class="badge">Бесплатно</span>
-          <span class="title">Бесплатный вебинар «Проектирование систем электроснабжения»</span>
-        </span>
-      </a>
-
-      <a class="btn" href="https://alfa-engineer.ru/category/proektirovanie/course/proektirovanie-sistem-elektrosnabzhenija/" target="_blank" rel="noopener">
-        <span class="icon">📘</span>
-        <span class="label-wrap">
-          <span class="badge">Курс</span>
-          <span class="title">Проектирование систем электроснабжения</span>
-        </span>
-      </a>
-
-      <a class="btn" href="https://progabba.github.io/electrik-bot/" target="_blank" rel="noopener">
-        <span class="icon">🔧</span>
-        <span class="label-wrap">
-          <span class="badge">Справочник</span>
-          <span class="title">Справочник электрика</span>
-        </span>
-      </a>
-
-      <a class="btn" href="https://progabba.github.io/minikurs/" target="_blank" rel="noopener">
-        <span class="icon">🎮</span>
-        <span class="label-wrap">
-          <span class="badge">Бесплатно · Игра</span>
-          <span class="title">Мини-курс по электрике в виде игры</span>
-        </span>
-      </a>
-
-      <a class="btn" href="https://progabba.github.io/alfaengineer/" target="_blank" rel="noopener">
-        <span class="icon">💬</span>
-        <span class="label-wrap">
-          <span class="badge">Консультация</span>
-          <span class="title">Консультация по курсу «Проектирование систем электроснабжения»</span>
-        </span>
-      </a>
-      
-      <a class="btn" href="https://progabba.github.io/alfaproga/" target="_blank" rel="noopener">
-        <span class="icon">🛠️</span>
-        <span class="label-wrap">
-          <span class="badge">Консультация</span>
-          <span class="title">Заявка на разработку индивидуальной программы</span>
-        </span>
-      </a>
-    </div>
-
-    <footer>&copy; 2026 Альберт Габдуллин</footer>
-  </div>
-</body>
-</html>
